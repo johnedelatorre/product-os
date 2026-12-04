@@ -2,20 +2,14 @@
 description: "Define OKRs and metric trees."
 argument-hint: "[--context <strategy.md>]"
 ---
-
-> This file names Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). In this plugin those files are in the `product-os` skill: load that skill first, and use its "Where the files are" table to find each one.
-
 # /jdlt-product-os:okrs
 
-Define OKRs and metric trees.
+> Define OKRs and metric trees.
 
-## Usage
-```
-/jdlt-product-os:okrs [--context <strategy.md>]
-```
+This command's full instructions are in the `product-os` skill, in `references/commands/okrs.md`. This file only points to them.
 
-## Output
-- `okrs.md` — Objectives, Key Results, metric tree
+1. Load the `product-os` skill.
+2. Read `references/commands/okrs.md` in that skill, from the first line to the last.
+3. Run the command as that file says, with the arguments given to this command.
 
-## Agent
-Uses: `okr-agent.md`
+That file names other Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). The skill's "Where the files are" table says where each one is.

@@ -2,28 +2,14 @@
 description: "Create project plan, RACI, and Gantt chart."
 argument-hint: "--from <prd.md> [--stories <stories.md>]"
 ---
-
-> This file names Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). In this plugin those files are in the `product-os` skill: load that skill first, and use its "Where the files are" table to find each one.
-
 # /jdlt-product-os:plan
 
-Create project plan, RACI, and Gantt chart.
+> Create project plan, RACI, and Gantt chart.
 
-## Usage
-```
-/jdlt-product-os:plan --from <prd.md> [--stories <stories.md>]
-```
+This command's full instructions are in the `product-os` skill, in `references/commands/plan.md`. This file only points to them.
 
-## Output
-- `project-plan.md` — Phases, milestones, timeline
-- `raci.md` — Responsibility assignment matrix
-- `gantt.md` — Mermaid Gantt + CSV export
+1. Load the `product-os` skill.
+2. Read `references/commands/plan.md` in that skill, from the first line to the last.
+3. Run the command as that file says, with the arguments given to this command.
 
-## Gantt Integration
-Dates and dependencies used by jira-sync to populate:
-- Start/Due Date fields
-- Issue links (blocks/is blocked by)
-- Jira Plans/Timeline visualization
-
-## Agent
-Uses: `project-planner.md`
+That file names other Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). The skill's "Where the files are" table says where each one is.

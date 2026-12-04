@@ -2,37 +2,14 @@
 description: "Check Definition of Ready or Definition of Done for stories."
 argument-hint: "--stories <path> --gate <dor|dod> [--strict]"
 ---
-
-> This file names Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). In this plugin those files are in the `product-os` skill: load that skill first, and use its "Where the files are" table to find each one.
-
 # /jdlt-product-os:gate
 
-Check Definition of Ready or Definition of Done for stories.
+> Check Definition of Ready or Definition of Done for stories.
 
-## Usage
+This command's full instructions are in the `product-os` skill, in `references/commands/gate.md`. This file only points to them.
 
-```
-/jdlt-product-os:gate --stories <path> --gate <dor|dod> [--strict]
-```
+1. Load the `product-os` skill.
+2. Read `references/commands/gate.md` in that skill, from the first line to the last.
+3. Run the command as that file says, with the arguments given to this command.
 
-## Arguments
-
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `--stories` | Yes | Stories file or Jira query |
-| `--gate` | Yes | `dor` or `dod` |
-| `--strict` | No | Fail on any missing item |
-
-## Examples
-
-```bash
-# Check Definition of Ready
-/jdlt-product-os:gate --stories stories.md --gate dor
-
-# Strict check for Definition of Done
-/jdlt-product-os:gate --stories stories.md --gate dod --strict
-```
-
-## Agent
-
-Uses `.claude/agents/gate-keeper.md`
+That file names other Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). The skill's "Where the files are" table says where each one is.

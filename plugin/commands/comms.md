@@ -2,24 +2,14 @@
 description: "Generate stakeholder communications."
 argument-hint: "--type <exec-summary|update|release-notes|launch> --from <artifacts>"
 ---
-
-> This file names Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). In this plugin those files are in the `product-os` skill: load that skill first, and use its "Where the files are" table to find each one.
-
 # /jdlt-product-os:comms
 
-Generate stakeholder communications.
+> Generate stakeholder communications.
 
-## Usage
-```
-/jdlt-product-os:comms --type <exec-summary|update|release-notes|launch> --from <artifacts>
-```
+This command's full instructions are in the `product-os` skill, in `references/commands/comms.md`. This file only points to them.
 
-## Types
-- `exec-summary` — One-page executive summary
-- `update` — Stakeholder status update
-- `release-notes` — Customer-facing changelog
-- `launch` — Launch announcement
-- `checklist` — Launch readiness checklist
+1. Load the `product-os` skill.
+2. Read `references/commands/comms.md` in that skill, from the first line to the last.
+3. Run the command as that file says, with the arguments given to this command.
 
-## Agent
-Uses: `stakeholder-comms.md`
+That file names other Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). The skill's "Where the files are" table says where each one is.

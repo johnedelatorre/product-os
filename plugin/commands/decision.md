@@ -2,21 +2,14 @@
 description: "Log a product decision (ADR style)."
 argument-hint: "--title \"<title>\" --options \"<options>\" --decision \"<outcome>\""
 ---
-
-> This file names Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). In this plugin those files are in the `product-os` skill: load that skill first, and use its "Where the files are" table to find each one.
-
 # /jdlt-product-os:decision
 
-Log a product decision (ADR style).
+> Log a product decision (ADR style).
 
-## Usage
-```
-/jdlt-product-os:decision --title "<title>" --options "<options>" --decision "<outcome>"
-```
+This command's full instructions are in the `product-os` skill, in `references/commands/decision.md`. This file only points to them.
 
-## Output
-- `decisions/DEC-XXX.md` — Individual decision record
-- Updates `decision-log.md`
+1. Load the `product-os` skill.
+2. Read `references/commands/decision.md` in that skill, from the first line to the last.
+3. Run the command as that file says, with the arguments given to this command.
 
-## Agent
-Uses: `decision-logger.md`
+That file names other Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). The skill's "Where the files are" table says where each one is.

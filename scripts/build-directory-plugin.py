@@ -19,6 +19,11 @@ page and the icon. The text is changed in four ways:
    The plugin has no scripts: it publishes through the PM's own connectors.
 3. Install commands for outside tools are replaced with a pointer to the tool.
 4. The board page is carried as a text file, assets/product-os-board.txt.
+5. In plugin/ only, each file in agents/ and commands/ is a short pointer to
+   its full text in the skill (references/agents/, references/commands/), so
+   the directory copy carries every agent and command once, not twice. The
+   front matter is kept, so the agents and the slash commands are still listed.
+   marketplace/product-os/ keeps the full text in both places.
 
 Usage:
     python3 scripts/build-directory-plugin.py           # write both folders
@@ -34,12 +39,13 @@ import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# Each copy: (folder, the plugin's name, its title, whether it carries the directory's listing links).
+# Each copy: (folder, the plugin's name, its title, whether it carries the directory's listing links,
+# whether agents/ and commands/ are short pointers to the skill's copy of each file).
 # plugin/ is read by Claude's plugin directory. marketplace/product-os/ is what people get when they
 # add this repo by its address (Add marketplace), and what Claude Code installs as product-os@product-os.
 COPIES = [
-    ("plugin", "jdlt-product-os", "Product OS by JDLT", True),
-    ("marketplace/product-os", "product-os", "Product OS", False),
+    ("plugin", "jdlt-product-os", "Product OS by JDLT", True, True),
+    ("marketplace/product-os", "product-os", "Product OS", False, False),
 ]
 DESCRIPTION = 'Product management and design operating system. Claude leads a PM through a guided 9-phase workflow with 41 agents, 48 commands (/product-os:*), 45 playbooks and templates, makes each output in its real form, publishes to Confluence and Jira, and keeps a live board. Works in Claude chat, Cowork and Claude Code.'
 AUTHOR = {"name": "John De La Torre-Ugarte", "url": "https://github.com/johnedelatorre"}
@@ -126,7 +132,43 @@ def after_frontmatter(text, extra):
     return extra.lstrip("\n") + "\n" + text
 
 
-def build(name, title, listing):
+# The body of a pointer file. The full text of the agent or command is in the skill, once.
+POINTER = {
+    "agents": (
+        "{heading}\n\n> {description}\n\n"
+        "Your full instructions are in the `product-os` skill, in `references/agents/{fname}`. This file only points to them.\n\n"
+        "1. Load the `product-os` skill.\n"
+        "2. Read `references/agents/{fname}` in that skill, from the first line to the last.\n"
+        "3. Follow that file as your instructions. Do not start the work before you have read it.\n\n"
+        "That file names other Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). "
+        "The skill's \"Where the files are\" table says where each one is.\n"
+    ),
+    "commands": (
+        "{heading}\n\n> {description}\n\n"
+        "This command's full instructions are in the `product-os` skill, in `references/commands/{fname}`. This file only points to them.\n\n"
+        "1. Load the `product-os` skill.\n"
+        "2. Read `references/commands/{fname}` in that skill, from the first line to the last.\n"
+        "3. Run the command as that file says, with the arguments given to this command.\n\n"
+        "That file names other Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). "
+        "The skill's \"Where the files are\" table says where each one is.\n"
+    ),
+}
+
+
+def pointer(text, target, fname):
+    """A short file that keeps the front matter and the title, and sends the reader to the skill's copy."""
+    if not text.startswith("---\n"):
+        raise SystemExit("build-directory-plugin: %s/%s has no front matter" % (target, fname))
+    end = text.index("\n---\n", 4) + 5
+    front, body = text[:end], text[end:]
+    heading = next((line for line in body.split("\n") if line.startswith("# ")), "# " + fname[:-3])
+    description = skill_builder.frontmatter_description(text) or skill_builder.first_line(body)
+    if not description:
+        raise SystemExit("build-directory-plugin: %s/%s has no description" % (target, fname))
+    return front + POINTER[target].format(heading=heading, description=description, fname=fname)
+
+
+def build(name, title, listing, pointers=False):
     """Return {relative path: text or bytes} for every file in one copy of the plugin."""
     files = {}
     version = skill_builder.version()
@@ -149,8 +191,13 @@ def build(name, title, listing):
     for folder, target in ((".claude/agents", "agents"), (".claude/commands", "commands")):
         for fname in sorted(os.listdir(os.path.join(ROOT, folder))):
             if fname.endswith(".md"):
-                text = io.open(os.path.join(ROOT, folder, fname), encoding="utf-8").read()
-                files["%s/%s" % (target, fname)] = after_frontmatter(clean(text, name), FIRST)
+                text = clean(io.open(os.path.join(ROOT, folder, fname), encoding="utf-8").read(), name)
+                if pointers:
+                    if "skills/product-os/references/%s/%s" % (target, fname) not in files:
+                        raise SystemExit("build-directory-plugin: %s/%s has no copy in the skill to point to" % (target, fname))
+                    files["%s/%s" % (target, fname)] = pointer(text, target, fname)
+                else:
+                    files["%s/%s" % (target, fname)] = after_frontmatter(text, FIRST)
 
     manifest = {
         "name": name,
@@ -216,9 +263,9 @@ def same(path, content):
 
 def main():
     check = "--check" in sys.argv
-    for folder, name, title, listing in COPIES:
+    for folder, name, title, listing, pointers in COPIES:
         out = os.path.join(ROOT, *folder.split("/"))
-        files = build(name, title, listing)
+        files = build(name, title, listing, pointers)
         if check:
             stale = [rel for rel, content in files.items() if not same(os.path.join(out, rel), content)]
             extra = sorted(on_disk(out) - set(files))

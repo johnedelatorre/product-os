@@ -2,20 +2,14 @@
 description: "Write Amazon-style PR/FAQ."
 argument-hint: "--product \"<name>\" --customer \"<who>\" --benefit \"<why>\""
 ---
-
-> This file names Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). In this plugin those files are in the `product-os` skill: load that skill first, and use its "Where the files are" table to find each one.
-
 # /jdlt-product-os:prfaq
 
-Write Amazon-style PR/FAQ.
+> Write Amazon-style PR/FAQ.
 
-## Usage
-```
-/jdlt-product-os:prfaq --product "<name>" --customer "<who>" --benefit "<why>"
-```
+This command's full instructions are in the `product-os` skill, in `references/commands/prfaq.md`. This file only points to them.
 
-## Output
-- `prfaq.md` — Press release + FAQ
+1. Load the `product-os` skill.
+2. Read `references/commands/prfaq.md` in that skill, from the first line to the last.
+3. Run the command as that file says, with the arguments given to this command.
 
-## Agent
-Uses: `prfaq-author.md`
+That file names other Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). The skill's "Where the files are" table says where each one is.

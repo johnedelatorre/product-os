@@ -2,20 +2,14 @@
 description: "Create Now/Next/Later roadmap."
 argument-hint: "--items <prioritized-items>"
 ---
-
-> This file names Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). In this plugin those files are in the `product-os` skill: load that skill first, and use its "Where the files are" table to find each one.
-
 # /jdlt-product-os:roadmap
 
-Create Now/Next/Later roadmap.
+> Create Now/Next/Later roadmap.
 
-## Usage
-```
-/jdlt-product-os:roadmap --items <prioritized-items>
-```
+This command's full instructions are in the `product-os` skill, in `references/commands/roadmap.md`. This file only points to them.
 
-## Output
-- `roadmap.md` — Now/Next/Later roadmap with Mermaid Gantt
+1. Load the `product-os` skill.
+2. Read `references/commands/roadmap.md` in that skill, from the first line to the last.
+3. Run the command as that file says, with the arguments given to this command.
 
-## Agent
-Uses: `roadmap-agent.md`
+That file names other Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). The skill's "Where the files are" table says where each one is.
