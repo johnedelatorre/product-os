@@ -2,36 +2,14 @@
 description: "Design success metrics framework with north star and guardrails."
 argument-hint: "--from <prd> [--goals <goals>]"
 ---
-
-> This file names Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). In this plugin those files are in the `product-os` skill: load that skill first, and use its "Where the files are" table to find each one.
-
 # /jdlt-product-os:metrics
 
-Design success metrics framework with north star and guardrails.
+> Design success metrics framework with north star and guardrails.
 
-## Usage
+This command's full instructions are in the `product-os` skill, in `references/commands/metrics.md`. This file only points to them.
 
-```
-/jdlt-product-os:metrics --from <prd> [--goals <goals>]
-```
+1. Load the `product-os` skill.
+2. Read `references/commands/metrics.md` in that skill, from the first line to the last.
+3. Run the command as that file says, with the arguments given to this command.
 
-## Arguments
-
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `--from` | Yes | PRD or project brief |
-| `--goals` | No | Specific goals to measure |
-
-## Examples
-
-```bash
-# Create metrics framework from PRD
-/jdlt-product-os:metrics --from prd.md
-
-# Focus on specific goals
-/jdlt-product-os:metrics --from prd.md --goals "conversion,retention"
-```
-
-## Agent
-
-Uses `.claude/agents/metrics-designer.md`
+That file names other Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). The skill's "Where the files are" table says where each one is.

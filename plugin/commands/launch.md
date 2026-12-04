@@ -2,37 +2,14 @@
 description: "Create go-to-market materials for launch."
 argument-hint: "--project <path> [--version <version>] [--audience <audience>]"
 ---
-
-> This file names Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). In this plugin those files are in the `product-os` skill: load that skill first, and use its "Where the files are" table to find each one.
-
 # /jdlt-product-os:launch
 
-Create go-to-market materials for launch.
+> Create go-to-market materials for launch.
 
-## Usage
+This command's full instructions are in the `product-os` skill, in `references/commands/launch.md`. This file only points to them.
 
-```
-/jdlt-product-os:launch --project <path> [--version <version>] [--audience <audience>]
-```
+1. Load the `product-os` skill.
+2. Read `references/commands/launch.md` in that skill, from the first line to the last.
+3. Run the command as that file says, with the arguments given to this command.
 
-## Arguments
-
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `--project` | Yes | Project path |
-| `--version` | No | Version number |
-| `--audience` | No | `customers`, `internal`, `all` (default: `all`) |
-
-## Examples
-
-```bash
-# Full launch materials
-/jdlt-product-os:launch --project initiatives/onboarding/signup --version 2.4.0
-
-# Customer-only release notes
-/jdlt-product-os:launch --project initiatives/onboarding/signup --audience customers
-```
-
-## Agent
-
-Uses `.claude/agents/launch-manager.md`
+That file names other Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). The skill's "Where the files are" table says where each one is.

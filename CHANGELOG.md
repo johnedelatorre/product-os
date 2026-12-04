@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.12.2] - 2026-12-05
+
+### Changed
+- **The directory copy carries every agent and command once, not twice.** In `plugin/`, each file in `agents/` and `commands/` is now a short pointer to its full text in the skill (`references/agents/`, `references/commands/`). The front matter is kept, so the 41 agents and the 48 slash commands are listed as before. The skill is unchanged. `plugin/` goes from 1.6 MB to 1.1 MB, with the same 254 files. `marketplace/product-os/` keeps the full text in both places.
+
 ## [1.12.1] - 2026-11-27
 
 ### Added

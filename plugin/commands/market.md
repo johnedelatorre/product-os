@@ -2,38 +2,14 @@
 description: "Create a market analysis brief."
 argument-hint: "--market <market> [--depth <level>]"
 ---
-
-> This file names Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). In this plugin those files are in the `product-os` skill: load that skill first, and use its "Where the files are" table to find each one.
-
 # /jdlt-product-os:market
 
-Create a market analysis brief.
+> Create a market analysis brief.
 
-## Usage
+This command's full instructions are in the `product-os` skill, in `references/commands/market.md`. This file only points to them.
 
-```
-/jdlt-product-os:market --market <market> [--depth <level>]
-```
+1. Load the `product-os` skill.
+2. Read `references/commands/market.md` in that skill, from the first line to the last.
+3. Run the command as that file says, with the arguments given to this command.
 
-## Arguments
-
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `--market` | Yes | Market or category to analyze |
-| `--context` | No | Existing research, company info |
-| `--depth` | No | `brief`, `standard`, `deep` (default: `standard`) |
-
-## Examples
-
-```bash
-# Standard market analysis
-/jdlt-product-os:market --market "B2B SaaS Customer Onboarding"
-
-# Deep analysis with context
-/jdlt-product-os:market --market "B2B SaaS Customer Onboarding" \
-  --depth deep --context company-strategy.md
-```
-
-## Agent
-
-Uses `.claude/agents/market-analyst.md`
+That file names other Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). The skill's "Where the files are" table says where each one is.

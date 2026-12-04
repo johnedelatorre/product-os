@@ -2,49 +2,14 @@
 description: "Create a one-page executive project brief."
 argument-hint: "--from <prd.md>"
 ---
-
-> This file names Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). In this plugin those files are in the `product-os` skill: load that skill first, and use its "Where the files are" table to find each one.
-
 # /jdlt-product-os:brief
 
-Create a one-page executive project brief.
+> Create a one-page executive project brief.
 
-## Usage
+This command's full instructions are in the `product-os` skill, in `references/commands/brief.md`. This file only points to them.
 
-```
-/jdlt-product-os:brief --from <prd.md>
-```
+1. Load the `product-os` skill.
+2. Read `references/commands/brief.md` in that skill, from the first line to the last.
+3. Run the command as that file says, with the arguments given to this command.
 
-## Arguments
-
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `--from` | Yes | Path to PRD |
-| `--output` | No | Output path (default: `project-brief.md`) |
-
-## Output
-
-Generates one-page `project-brief.md` with:
-- Problem (2-3 sentences)
-- Why now
-- Goals and success metrics
-- Scope (in/out)
-- Users
-- Stakeholders
-- Timeline
-- Risks
-- Links
-
-## Example
-
-```
-/jdlt-product-os:brief --from prd.md
-```
-
-## Agent
-
-Uses: `project-brief.md`
-
-## Constraint
-
-Must fit on one printed page (~500-600 words).
+That file names other Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). The skill's "Where the files are" table says where each one is.

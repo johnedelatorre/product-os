@@ -2,22 +2,14 @@
 description: "Create research plan or synthesize findings."
 argument-hint: "plan --questions \"<research questions>\""
 ---
-
-> This file names Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). In this plugin those files are in the `product-os` skill: load that skill first, and use its "Where the files are" table to find each one.
-
 # /jdlt-product-os:research
 
-Create research plan or synthesize findings.
+> Create research plan or synthesize findings.
 
-## Usage
-```
-/jdlt-product-os:research plan --questions "<research questions>"
-/jdlt-product-os:research synthesize --transcripts <files>
-```
+This command's full instructions are in the `product-os` skill, in `references/commands/research.md`. This file only points to them.
 
-## Output
-- `research-plan.md` or `interview-guide.md`
-- `research-synthesis.md` (for synthesize)
+1. Load the `product-os` skill.
+2. Read `references/commands/research.md` in that skill, from the first line to the last.
+3. Run the command as that file says, with the arguments given to this command.
 
-## Agent
-Uses: `ux-researcher.md`
+That file names other Product OS files by their path in the Product OS repo (`.claude/...`, `templates/...`, `docs/reference/...`). The skill's "Where the files are" table says where each one is.
